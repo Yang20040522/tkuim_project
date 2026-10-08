@@ -19,6 +19,8 @@
 //   想離線開發(後端斷線、額度用完睡著等狀況)時,把這裡改回 true,
 //   輸入任何符合格式的帳密都直接視為登入成功,login_screen.dart 完全不用改。
 // ============================================================
+import 'package:flutter/foundation.dart';
+
 import 'api_service.dart';
 
 class AuthService {
@@ -44,7 +46,14 @@ class AuthService {
       return LoginResult.fromResponse(data, fallbackEmail: identifier);
     } on AuthApiFailure catch (error) {
       return LoginResult.failure(error.message, errorCode: error.code);
-    } catch (_) {
+    } catch (error) {
+      if (kDebugMode) {
+        // Never log credentials, tokens, response bodies or exception text.
+        final category = error.toString().contains('CERTIFICATE_VERIFY_FAILED')
+            ? 'TLS_CERTIFICATE_VERIFY_FAILED'
+            : 'TRANSPORT_OR_RESPONSE';
+        debugPrint('Auth login failure: ${error.runtimeType} $category');
+      }
       return LoginResult.failure('無法連線到伺服器，請確認網路狀態或稍後再試');
     }
   }

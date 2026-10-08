@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_body/core/platform/app_platform.dart';
 import 'package:flutter_body/core/ui/tv_ui.dart';
 import 'package:flutter_body/features/account/login_screen.dart';
+import 'package:flutter_body/features/account/home_router.dart';
 import 'package:flutter_body/features/account/role_select_screen.dart';
 import 'package:flutter_body/features/account/user_role.dart';
 import 'package:flutter_body/features/rehab/body_training_screen.dart';
@@ -15,6 +16,7 @@ import 'package:flutter_body/features/rehab/training_screen.dart';
 import 'package:flutter_body/features/training/action_list_screen.dart';
 import 'package:flutter_body/features/tv/tv_home_screen.dart';
 import 'package:flutter_body/features/tv/tv_demo_viewer.dart';
+import 'package:flutter_body/features/rehab_ml/research_privacy_tile.dart';
 import 'package:flutter_body/features/training/training_preview_screen.dart';
 import 'package:flutter_body/features/plan/plan_screen.dart';
 import 'package:flutter_body/actions/raise_both_arms_action.dart';
@@ -80,6 +82,26 @@ void main() {
     expect(tv.supportsDpad, isTrue);
     expect(tv.supportsVideoCalls, isFalse);
     expect(tv.supportsScreenRecording, isFalse);
+  });
+  test('TV patient routes home and therapist never enters TV patient home', () {
+    expect(homeForRole(UserRole.patient), isA<TvHomeScreen>());
+    expect(homeForRole(UserRole.therapist), isA<RoleSelectScreen>());
+  });
+  testWidgets('TV settings opens one shared privacy switch and returns',
+      (tester) async {
+    await tester.pumpWidget(app(const TvSettingsScreen()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('tv-settings-privacy')));
+    await tester.pumpAndSettle();
+    expect(find.byType(ResearchPrivacyPage), findsOneWidget);
+    expect(find.text('允許匿名復健研究資料收集'), findsOneWidget);
+    expect(find.byType(SwitchListTile), findsOneWidget);
+    expect(tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
+        isFalse);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.byType(TvSettingsScreen), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
   test('IPv4 input validates complete addresses', () {
     expect(isValidPiIpv4('192.168.0.103'), isTrue);

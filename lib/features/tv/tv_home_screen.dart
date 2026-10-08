@@ -8,6 +8,7 @@ import '../account/role_select_screen.dart';
 import '../history/history_session_group.dart';
 import '../history/network_video_playback_screen.dart';
 import '../plan/plan_screen.dart';
+import '../rehab_ml/research_privacy_tile.dart';
 import '../training/action_list_screen.dart';
 
 class TvHomeScreen extends StatelessWidget {
@@ -98,6 +99,12 @@ class _TvSettingsScreenState extends State<TvSettingsScreen> {
             child: const Text('設定 Raspberry Pi IP')),
         const SizedBox(height: 24),
         const Text('影像來源：外部攝影機\n遙控器：方向鍵 / OK / 返回'),
+        const SizedBox(height: 24),
+        OutlinedButton(
+            key: const Key('tv-settings-privacy'),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) => const ResearchPrivacyPage())),
+            child: const Text('資料與隱私')),
         const SizedBox(height: 24),
         OutlinedButton(
             onPressed: () async {
