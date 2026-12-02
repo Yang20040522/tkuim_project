@@ -4,7 +4,7 @@ import 'package:flutter_body/core/api_config.dart';
 void main() {
   test('API override preserves production default', () {
     const expected = String.fromEnvironment('API_BASE_URL',
-        defaultValue: 'https://trianing-system-1.onrender.com');
+        defaultValue: 'https://rehabassist-backend.onrender.com');
     expect(ApiConfig.baseUrl, expected);
   });
   test('cleartext research requires explicit loopback-only validation build',
