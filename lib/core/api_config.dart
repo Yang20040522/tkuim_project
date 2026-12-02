@@ -17,7 +17,7 @@ class ApiConfig {
   // the existing production endpoint; no runtime account can change this.
   static const String baseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'https://trianing-system-1.onrender.com',
+    defaultValue: 'https://rehabassist-backend.onrender.com',
   );
 
   // Only an explicitly built validation APK may use the adb-reversed local
