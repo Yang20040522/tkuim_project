@@ -10,8 +10,8 @@ An Intelligent Rehabilitation Training Platform</p>
 <p align="center">
   <a href="https://github.com/Yang20040522/tkuim_project/releases"><strong>下載體驗</strong></a> ·
   <a href="#功能特色">功能特色</a> ·
-  <a href="USER_GUIDE.md">使用說明</a> ·
-  <a href="INSTALL.md">安裝與部署</a>
+  <a href="#使用說明">使用說明</a> ·
+  <a href="#安裝與部署">安裝與部署</a>
 </p>
 
 ---
@@ -100,6 +100,233 @@ An Intelligent Rehabilitation Training Platform</p>
 - [系統使用說明](USER_GUIDE.md)
 - [安裝、建置與部署說明](INSTALL.md)
 - [交付狀態與已知限制](docs/DELIVERY_STATUS.md)
+
+## 安裝與部署
+
+### 1. 直接安裝已編譯的 App（推薦首次體驗）
+
+| 版本 | 安裝包 | 注意事項 |
+| --- | --- | --- |
+| Android 手機版 | [下載 rehabassist-mobile.apk](https://github.com/Yang20040522/tkuim_project/releases/download/delivery-2026.12.17/rehabassist-mobile.apk) | 患者與治療師皆可使用；完整手部辨識建議使用 ARM 實機 |
+| Android TV 版 | [下載 rehabassist-tv.apk](https://github.com/Yang20040522/tkuim_project/releases/download/delivery-2026.12.17/rehabassist-tv.apk) | 患者全身訓練，需搭配相容的 Pi 相機設備 |
+
+1. 下載對應裝置的 APK，傳送至 Android 手機或電視設備。
+2. 依 Android 提示允許下載來源安裝，完成後開啟 RehabAssist。
+3. 使用自己的測試帳號註冊或登入，並在需要訓練時授予相機權限。
+4. APK 需要可用的後端及資料庫。現有手機原始碼預設連線至 `https://rehabassist-backend.onrender.com`；若服務未運行，請依下方步驟自行部署並重新編譯 APK。
+
+也可使用 ADB 安裝已下載的 APK：
+
+```bash
+adb devices
+adb -s DEVICE_SERIAL install -r rehabassist-mobile.apk
+# TV：請替換成 TV 的裝置序號與 rehabassist-tv.apk
+```
+
+> 手機及 TV 版本目前使用相同套件識別碼，請分別安裝在不同裝置。交付 APK 供專題展示與測試，並非正式商店簽章。
+
+### 2. 自行建置的環境需求
+
+| 工具 | 版本或用途 |
+| --- | --- |
+| Git | 下載各子系統原始碼 |
+| Flutter / Dart | Flutter **3.41.9**、Dart **3.11.5** |
+| Android SDK / JDK | SDK 36、Build Tools 36.1.0、JDK 21 |
+| Maven | 3.9.x（自行編譯後端時需要） |
+| MySQL | 8.4 LTS |
+| Raspberry Pi（選用） | 相容 IMX500 的設備與相機，用於 TV 訓練 |
+
+安裝 Android SDK 後，確認環境：
+
+```bash
+flutter doctor -v
+flutter doctor --android-licenses
+java -version
+mvn -version
+```
+
+### 3. 取得原始碼及資料庫／資料集
+
+```bash
+git clone https://github.com/Yang20040522/tkuim_project.git
+cd tkuim_project
+git switch master
+flutter pub get --enforce-lockfile
+```
+
+後端原始碼：
+
+```bash
+git clone https://github.com/Andrew05049487/trianing-system.git
+```
+
+也可從 [Releases](https://github.com/Yang20040522/tkuim_project/releases) 直接下載後端、TV 原始碼壓縮包、可執行 JAR 與 [資料庫及合成測試資料](https://github.com/Yang20040522/tkuim_project/releases/download/delivery-2026.12.17/rehabassist-database-and-synthetic-data.zip)。
+
+若需重現本次交付版本，應使用 Release 對應的原始碼快照或 `release-manifest.json` 記載的各子系統 Commit，而非直接將最新分支視為交付版本。公開附件提供資料庫結構、初始化資料及合成測試範例，**不包含正式患者個資或專業標註訓練資料集**。
+
+### 4. 建立 MySQL 資料庫
+
+以下僅供全新安裝的空資料庫使用。從手機原始碼根目錄開啟 MySQL client：
+
+```bash
+mysql --user=root --password
+```
+
+```sql
+CREATE DATABASE rehabassist CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_as_cs;
+USE rehabassist;
+SOURCE delivery/database/mysql/V001__main_schema.sql;
+SOURCE delivery/database/mysql/V002__research_schema.sql;
+SOURCE delivery/database/mysql/V003__custom_pose_rules.sql;
+SOURCE delivery/database/mysql/V004__body_attempt_research.sql;
+SOURCE delivery/database/mysql/V005__body_review_resample.sql;
+SOURCE delivery/database/mysql/V006__body_review_v4_check.sql;
+SOURCE delivery/database/mysql/seed_default_exercises.sql;
+SOURCE delivery/database/mysql/verify_final_schema.sql;
+```
+
+每一份 SQL 成功後再執行下一份。建立僅供 App 存取的帳號，將 MySQL 產生的密碼安全保存：
+
+```sql
+CREATE USER 'rehab_app'@'localhost' IDENTIFIED BY RANDOM PASSWORD;
+GRANT SELECT, INSERT, UPDATE, DELETE ON rehabassist.* TO 'rehab_app'@'localhost';
+```
+
+**請勿對既有正式資料庫重跑初始化腳本。** V006 為目前交付附帶的相容性補丁，尚須實際 MySQL 與端對端驗收；請於隔離環境驗證，有錯誤先停止，不以 `ddl-auto=update` 或關閉外鍵檢查取代遷移。
+
+### 5. 啟動後端服務
+
+下載 Release 的 **`rehabassist-backend.jar`**，或進入後端原始碼目錄，以 Maven 編譯：
+
+```bash
+mvn test
+mvn package -DskipTests
+```
+
+在 Windows PowerShell 設定必要環境變數（以下為本機示範，需替換成自己的設定）：
+
+```powershell
+$env:DB_URL = 'jdbc:mysql://127.0.0.1:3306/rehabassist?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true'
+$env:DB_USERNAME = 'rehab_app'
+$dbSecret = Read-Host '輸入 MySQL App 密碼' -AsSecureString
+$env:DB_PASSWORD = [System.Net.NetworkCredential]::new('', $dbSecret).Password
+$env:RESEARCH_COLLECTION_ENABLED = 'false'
+```
+
+另須由自己的安全設定來源注入下列變數：
+
+| 環境變數 | 用途 |
+| --- | --- |
+| `CUSTOM_EXERCISE_IDENTITY_SECRET` | 至少 32 bytes 的獨立隨機秘密，各後端副本一致 |
+| `PASSWORD_RESET_SECRET` | 獨立的密碼復原秘密 |
+| `GOOGLE_OAUTH_WEB_CLIENT_ID` | 選用 Google 登入，須與 App 設定一致 |
+| `RESEND_API_KEY`、`RESEND_FROM` | 密碼復原郵件服務 |
+| `PORT` | 本機預設 8080；雲端依平台設定 |
+
+勿將實際密碼、金鑰或憑證寫入 GitHub。完成設定後執行下載的 JAR：
+
+```bash
+java -jar rehabassist-backend.jar
+```
+
+若自行編譯，改執行：
+
+```bash
+java -jar target/trainingsystem-0.0.1-SNAPSHOT.jar
+```
+
+確認後端啟動日誌中資料庫驗證成功，並可透過適當設定的 HTTPS 網域存取 API。後端預設採 `ddl-auto=validate`，不會自動建立資料庫。
+
+### 6. 編譯手機及 Android TV 安裝包
+
+在手機版原始碼目錄執行（將後端網址換成自己的 HTTPS 網域）：
+
+```bash
+flutter pub get --enforce-lockfile
+flutter build apk --release --dart-define=API_BASE_URL=https://your-backend.example.com
+```
+
+產物位於 `build/app/outputs/flutter-apk/app-release.apk`。
+
+TV 版請以獨立工作目錄建置，不要覆蓋手機版：
+
+```bash
+git worktree add ../rehabassist-tv codex/android-tv-client
+cd ../rehabassist-tv
+flutter pub get --enforce-lockfile
+flutter build apk --release --dart-define=TV_CLIENT=true --dart-define=API_BASE_URL=https://your-backend.example.com
+```
+
+TV 產物位於其工作目錄的 `build/app/outputs/flutter-apk/app-release.apk`。第一次下載原生 SDK 時請依序編譯兩版，避免共用快取衝突。Google 登入需另行設定對應的 OAuth 及 APK 簽章。
+
+### 7. Raspberry Pi 相機部署（TV 版選用）
+
+在相容的 Raspberry Pi 上依官方 AI Camera 安裝方式準備相機環境，確認 IMX500、Picamera2、Pillow、NumPy 與 websockets 等必要項目，再從 **TV 分支**的原始碼執行：
+
+```bash
+python3 tools/pi/camera_server.py
+```
+
+預設串流埠為 8765。確認 Android TV 可連線至 Pi，於電視版的相機設定填入自己的 Pi IPv4 位址。TV 版支援全身復健訓練；手部訓練請使用手機版。
+
+### 8. 雲端部署（Docker / Render）
+
+後端提供 Dockerfile，可在自己的後端工作目錄執行：
+
+```bash
+docker build -t rehabassist-backend .
+```
+
+如使用 Render，建立 Docker Web Service 並連結後端 Repository，完成資料庫 schema、App 帳號及私網配置後，再設定部署服務的環境變數。既有 Dockerfile 使用 Tailscale userspace 私網連線，須提供自己的 `TS_AUTHKEY`、`TS_DB_HOST`、`TS_DB_PORT` 及相符的 `DB_URL`；其餘變數同後端部署設定。
+
+部署後檢查後端啟動日誌、MySQL schema 驗證及實際登入／指派 API，再將部署成功的 HTTPS 網域帶入手機與 TV 的編譯指令。第三方視訊、Google 登入、密碼復原與 AI 助手需對應服務配置；AI Worker 原始碼尚待補交。
+
+完整環境與排錯細節可參閱 [INSTALL.md](INSTALL.md) 與 [交付狀態](docs/DELIVERY_STATUS.md)。
+
+---
+
+## 使用說明
+
+### 1. 註冊與登入
+
+打開手機版 RehabAssist，從註冊入口建立自己的患者或治療師帳號。登入後系統會依據帳號身分進入對應的操作頁面。若忘記密碼，可透過已配置的郵件驗證服務復原。
+
+### 2. 患者操作流程
+
+1. **綁定治療師：** 在個人／帳號資訊中查看綁定碼，私下提供給治療師，建立復健照護關係。
+2. **查看復健計畫：** 開啟「計畫」分頁，查看治療師安排的日期、動作、組數及次數。
+3. **觀看示範：** 選擇「我的復健動作」中的預設或自訂動作，先觀看 3D 示範內容。
+4. **開始訓練：** 開啟相機，讓手部或完整身體清楚入鏡，跟著示範及系統提示完成動作。
+5. **查看訓練結果：** 完成後保存結果，於「數據」或歷史紀錄頁面查看訓練次數、明細與趨勢。
+6. **遠端聯繫：** 透過聊天分頁與治療師溝通；視訊功能需雙方網路、相機與麥克風權限及服務設定正常。
+
+### 3. 治療師操作流程
+
+1. **新增患者：** 從治療師首頁進入「患者管理」，輸入患者提供的綁定碼。
+2. **建立專屬動作：** 使用「新增自訂復健動作」，設定名稱、說明、3D 人偶關節及時間軸，並填寫組數、次數與保持時間後儲存。
+3. **指派復健動作：** 選擇患者，將預設或自訂動作指派給患者。
+4. **制定復健計畫：** 選擇患者及日期，安排當日動作及訓練設定，儲存後請患者重新整理計畫。
+5. **追蹤與溝通：** 透過患者管理及歷史紀錄了解患者的訓練狀況，必要時以聊天或視訊提供後續建議。
+
+### 4. Android TV 操作流程
+
+1. 安裝 TV APK，使用遙控器方向鍵、確認鍵與返回鍵操作。
+2. 登入患者帳號，選擇復健計畫或自由訓練。
+3. 於相機設定輸入已啟動服務的 Raspberry Pi IPv4 位址。
+4. 觀看動作示範，確認相機能拍攝完整身體，再開始全身復健。
+5. 依畫面提示進行訓練，完成後查看紀錄。若沒有影像，先確認相機、Pi 服務及網路連線。
+
+### 5. 常見問題
+
+| 現象 | 建議處理方式 |
+| --- | --- |
+| 無法登入 | 檢查後端網址、服務狀態、資料庫連線及 HTTPS 設定 |
+| 看不到復健動作 | 確認資料庫已完成初始化、患者綁定及動作指派 |
+| 相機無法辨識 | 確認相機權限、光線、拍攝距離及設備相容性 |
+| TV 沒有影像 | 確認 Pi IP、8765 埠、相機服務與網路連線 |
+| 視訊／AI 助手不可用 | 確認第三方服務的設定、配額與網路狀態 |
+
+更多操作細節、帳號及研究資料權限說明請見 [USER_GUIDE.md](USER_GUIDE.md)。
 
 > 本系統為教學及研究用途的復健輔助平台，尚非正式商用醫療器材，也不能取代專業的醫療診斷與治療。
 
