@@ -46,6 +46,8 @@ flutter {
 }
 
 dependencies {
+    // Fresh generated registrants reference this dev plugin in release builds.
+    add("releaseImplementation", project(":flutter_native_splash"))
     coreLibraryDesugaring(
         "com.android.tools:desugar_jdk_libs:2.1.4"
     )

@@ -17,6 +17,7 @@
 - Flutter 3.41.9 stable、Dart 3.11.5（以交付驗證為準），沿用專案 lockfile。
 - JDK 21、Android SDK Platform 36、Build Tools 36.1.0；手機／TV minSdk 24。
 - Android Studio 可安裝 SDK／模擬器；首次使用完成 `flutter doctor --android-licenses`。
+- 手機完整手部功能請用 ARM 實機（arm64-v8a／armeabi-v7a）。本版 MediaPipe 0.10.9 JNI 未提供 x86_64；x86_64 可用於 RTMPose／TV body 測試，但不能拿它驗收手機手部骨架。ONNX native 已包含上述三個 ABI。
 - 後端：JDK 21、Maven 3.9.x、Spring Boot 3.2.0（不必自行升版）。
 - 資料庫：MySQL 8.4 LTS（先前環境為 8.4.11）、utf8mb4、UTC。
 - ML 工具：Python 3.12 以上及獨立 venv；依 `ml/requirements-body.txt` 安裝，不改全域 Python。
@@ -131,6 +132,8 @@ java -jar target/trainingsystem-0.0.1-SNAPSHOT.jar
 
 帳密登入：`POST /api/auth/login`；聊天採既有 `/ws/chat` STOMP WebSocket。反向代理必須支援 HTTPS／WSS 升級與長連線。
 
+若直接下載 Release 的 `rehabassist-backend.jar`，同樣先設定上述環境變數及 MySQL，再執行 `java -jar rehabassist-backend.jar`，不必先跑 Maven；JAR 不是內含資料庫的一鍵安裝包。
+
 ## 6. 手機編譯與安裝
 
 在手機 master 工作目錄：
@@ -151,6 +154,8 @@ adb -s 手機序號 install -r release/rehabassist-mobile.apk
 ```
 
 或下載 Release APK，在手機允許該下載來源安裝後開啟。遇簽章不一致不可直接覆蓋；先匯出需保留的本機研究樣本，再由使用者決定是否卸載。不要用 adb clear 清掉患者資料。
+
+上面的 adb 範例假設已把下載的附件存到專案根目錄 `release/`（可自行建立）。若存放在其他位置，請替換成 APK 的完整路徑；Git clone 不會自動下載 Release 二進位附件。
 
 ## 7. Android TV 編譯與安裝
 

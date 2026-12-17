@@ -23,10 +23,13 @@
 | Maven package -DskipTests | PASS；產生對應版本可執行 JAR |
 | DDL 靜態形狀核對 | 29 表／257 欄／34 FK／18 CHECK／2 generated columns |
 | 原始 DDL／合成 fixture 複製 | 11 個來源檔逐檔 SHA-256 一致 |
+| Dart scoped analyze | 修改的 API 測試檔 0 issues |
+| Flutter full analyze | 54 項（0 error／8 warning／46 info），未跨範圍清理歷史提示 |
 | 後端原 validate_static.py | FAIL：現行 LONGTEXT Entity 映射遇 TypeError；保留原始檔與失敗，不冒稱通過 |
 | 真實 MySQL／Hibernate 啟動／v4 CRUD | NOT RUN；本輪未提供新的隔離 DB 管理驗證環境 |
 | Lab／Production DB 與 Render 部署 | NOT RUN；沒有執行任何正式 Migration／部署／收集啟用 |
-| 手機／TV Release 與 APK 簽章 | 建置中，完成後更新 |
+| 手機／TV Release 與 APK 簽章 | 兩者 PASS；手機補上既有 splash 插件的 Release 連結後成功，未改 R8／模型／套件版本 |
+| 模型／ABI 封裝 | ONNX 三 ABI 與 model assets 已核對；MediaPipe JNI 僅 ARM，手機 hand 不以 x86_64 驗收 |
 | 本輪 Android／Pi 實機端到端 | NOT RUN；flutter devices 無 Android 手機／TV 連線，歷史截圖不作為本次新驗收 |
 
 ## 七項既有 Flutter 測試問題
@@ -44,6 +47,10 @@
 它們已有 BODY_RESEARCH_ROUND3／4／5 等文件紀錄；仍以本輪日誌為結果，不把曾經記錄當成本次通過。新找到第八項是 API default 測試的舊網址，已修正為 App 實際網址並聚焦驗證。
 
 另有一次測試因本機 Flutter/Pub 快取遺失、缺 async／characters／flutter_lints 而無法編譯；以 enforce-lockfile 補回依賴後才執行上表完整測試。沒有升級 Flutter 或專案 lockfile，也沒有刪測試來製造 PASS。
+
+首次建置亦發現 ZEGO 共用原生 SDK 快取競爭（sdk.zip 已被另一個建置解壓移除）；SDK 就緒後重試。手機乾淨 Release 隨後因 GeneratedPluginRegistrant 引用 flutter_native_splash、但 Release 缺該 dependency 而失敗；沿用 TV 原有的單行 releaseImplementation 設定修復。兩次失敗日誌均保留，沒有透過關 minify／刪插件繞過。
+
+本輪環境：Flutter 3.41.9／Dart 3.11.5、JDK 21、Maven 3.9.16、Python 3.13.5。Python 獨立測試 venv 依既有 requirements 安裝，測完可移除；不影響共用 SDK。
 
 ## 資料庫重建：需要特別注意
 
