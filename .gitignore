@@ -44,3 +44,6 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 oracleJdk-26/
+/release/
+/android/build/
+/android/.kotlin/
