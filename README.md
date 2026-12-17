@@ -1,29 +1,111 @@
-# RehabAssist｜智慧復健訓練整合平台
+<p align="center">
+  <img src="assets/icon/icon.png" alt="RehabAssist Logo" width="115" />
+</p>
 
-**讓專業復健指導從治療室延伸到家中。**
+<h1 align="center">RehabAssist｜智慧復健訓練整合平台</h1>
 
-在家做復健時，你是否曾經不知道自己的動作有沒有做對、忘記已經做了幾次，或是不確定每天該完成哪些訓練？
+<p align="center"><strong>讓專業復健指導從治療室走進日常生活</strong><br />
+An Intelligent Rehabilitation Training Platform</p>
 
-RehabAssist 是一套以居家復健為核心的智慧訓練平台，讓患者即使離開醫療院所，也能在熟悉的生活環境中，依照治療師安排的復健計畫持續練習。
-
-打開手機，選擇今天的訓練項目，就能跟著 3D 虛擬人物的動作示範開始復健。系統透過相機辨識全身及手部動作，在練習過程中提供即時文字與語音提示，並自動記錄完成次數。每次訓練結束後，患者都能回顧自己的訓練紀錄，了解復健進度，而不必再靠自己記憶每一次的練習情形。
-
-對治療師而言，RehabAssist 不只是查看紀錄的工具，更能依照不同患者的需求安排個人化的復健計畫，甚至自行設計專屬的 3D 動作示範。透過訓練紀錄、即時聊天與視訊功能，治療師也能持續關心患者的居家訓練情形，使復健指導不再侷限於回診時間。
-
-除了手機，RehabAssist 也支援搭配攝影機的 Android TV 全身復健訓練。使用者可以在客廳透過大螢幕觀看動作示範，選擇更符合自身習慣的訓練方式。
-
-我們希望 RehabAssist 成為患者與治療師之間的橋梁，將復健計畫、動作示範、訓練回饋和進度追蹤串聯起來，讓居家復健更直覺、更便利，也更有方向。
+<p align="center">
+  <a href="https://github.com/Yang20040522/tkuim_project/releases"><strong>下載體驗</strong></a> ·
+  <a href="#功能特色">功能特色</a> ·
+  <a href="USER_GUIDE.md">使用說明</a> ·
+  <a href="INSTALL.md">安裝與部署</a>
+</p>
 
 ---
 
-## 下載與使用
+## 關於 RehabAssist
 
-- [前往下載頁面（GitHub Releases）](https://github.com/Yang20040522/tkuim_project/releases)：手機版、電視版安裝包及專題交付附件。
-- [使用說明](USER_GUIDE.md)：了解如何操作 RehabAssist。
-- [安裝與部署說明](INSTALL.md)：自行建置與部署系統。
-- [交付狀態與已知限制](docs/DELIVERY_STATUS.md)：確認目前版本的驗證情形。
+每次離開治療室後，復健仍然需要持續。但當患者回到家中，少了治療師在旁指導，常常會遇到「動作做得對不對？」「到底做了幾次？」「今天要做哪些復健？」等問題。對治療師而言，也不容易完整掌握患者在家的訓練情況。
 
-> RehabAssist 為教學與研究用途的復健輔助平台，不能取代醫療專業診斷與治療。
+**RehabAssist** 因此誕生。我們希望透過手機、相機與大螢幕，將居家復健變成有計畫、有回饋、也有紀錄的日常活動。患者可以跟著虛擬人物的動作示範練習，系統會辨識動作、提供提示、自動計次；治療師則能安排個人化訓練內容，並持續追蹤患者的復健進度。
+
+<p align="center">
+  <strong>復健計畫　→　動作示範　→　自主練習　→　即時回饋　→　紀錄追蹤</strong>
+</p>
+
+## 功能特色
+
+### 🎯 即時姿態辨識與動作回饋
+
+不必一邊練習、一邊辛苦地數次數，也不用只憑自己的感覺判斷動作。患者開啟相機後，系統便能辨識全身與手部動作，將辨識結果呈現在畫面上，並依照訓練動作提供文字及語音提示。當完成指定動作時，系統會自動計算次數，協助患者掌握每一組訓練的進度。
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/c8bef45d-9d4f-4203-821c-1dd89278609e" alt="手部姿態辨識與即時動作修正提示" width="680" />
+</p>
+<p align="center"><sub>實際操作畫面：手部動作辨識、完成提示與動作修正。</sub></p>
+
+### 🧍 3D 動作示範與個人化編輯
+
+每位患者的復健需求都不一樣，固定的示範影片不一定能符合所有人的情況。RehabAssist 提供可觀看的 3D 動作示範，也讓治療師能根據患者的需求，調整虛擬人物的動作、關節角度及訓練設定，建立適合的專屬練習內容。
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/11ad61be-c005-4d7f-adb6-c962feef2807" alt="3D 自訂動作編輯介面與訓練設定" width="720" />
+</p>
+<p align="center"><sub>實際操作畫面：3D 虛擬人物、訓練參數與關節操作介面。</sub></p>
+
+### 📅 復健計畫與進度追蹤
+
+治療師可以為患者安排每日復健計畫，將不同的動作、組數與次數集中在同一個地方。患者只要打開 App，就可以查看當天要進行的項目；訓練結束後，也能透過歷史紀錄與趨勢圖回顧自己的練習情況。
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="https://github.com/user-attachments/assets/f036ed5f-b4c0-42c2-b9f9-3b2169fcce89" alt="每日復健計畫" width="310" /></td>
+    <td align="center" width="50%"><img src="https://github.com/user-attachments/assets/5edd1585-e175-4667-b36f-1e3977df1195" alt="訓練進步曲線與歷史紀錄" width="310" /></td>
+  </tr>
+  <tr>
+    <td align="center"><strong>每日復健計畫</strong></td>
+    <td align="center"><strong>訓練趨勢與歷史紀錄</strong></td>
+  </tr>
+</table>
+
+### 💬 患者與治療師的遠端互動
+
+居家復健不是只能獨自完成。平台提供患者與綁定治療師之間的即時聊天、視訊及訓練安排功能，讓雙方能夠交流復健過程中的問題。系統也提供 AI 助手，協助使用者查詢 App 功能與一般訓練資訊；涉及個人的醫療與動作調整需求，仍由專業人員評估。
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/83847697-c54e-45a9-b447-ac77b2a796d5" alt="AI 復健助手操作介面" width="360" />
+</p>
+<p align="center"><sub>實際操作畫面：AI 助手與復健相關問答。</sub></p>
+
+### 📺 從手機到客廳大螢幕
+
+考量不同年齡層及居家環境，RehabAssist 除了手機版本，也提供 Android TV 版本。搭配相容攝影機，患者可以透過電視及遙控器選擇訓練項目，在較大的畫面上觀看示範並進行全身復健練習，而不必一直盯著手機的小螢幕。
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/877112e9-6d92-4ef5-90c9-4a590e6b00f1" alt="RehabAssist Android TV 操作首頁" width="600" />
+</p>
+<p align="center"><sub>實際操作畫面：電視版首頁與遙控器操作入口。</sub></p>
+
+## 誰適合使用？
+
+| 使用對象 | 可以做什麼？ |
+| --- | --- |
+| **居家復健患者** | 查看每日計畫、跟著示範進行練習、接收動作提示、回顧訓練紀錄。 |
+| **治療師** | 管理患者、客製化復健動作、安排訓練計畫，透過紀錄了解後續練習情況。 |
+| **復健相關研究及教學人員** | 了解智慧居家復健的整合流程，取得公開交付的原始碼及合成測試範例。 |
+
+## 下載與體驗
+
+想試用 RehabAssist？前往 **[GitHub Releases](https://github.com/Yang20040522/tkuim_project/releases)** 即可找到本次專題交付版本。
+
+| 下載內容 | 用途 |
+| --- | --- |
+| 手機版 APK | Android 手機；患者與治療師功能體驗 |
+| 電視版 APK | Android TV；大螢幕全身訓練體驗 |
+| 原始碼、資料庫與測試資料 | 專題重建、安裝部署與研究參考 |
+
+- [系統使用說明](USER_GUIDE.md)
+- [安裝、建置與部署說明](INSTALL.md)
+- [交付狀態與已知限制](docs/DELIVERY_STATUS.md)
+
+> 本系統為教學及研究用途的復健輔助平台，尚非正式商用醫療器材，也不能取代專業的醫療診斷與治療。
+
+---
+
+<p align="center"><strong>RehabAssist — 讓每一次復健練習，都更有方向。</strong></p>
 
 <details>
 <summary>開發及交付參考資料</summary>
