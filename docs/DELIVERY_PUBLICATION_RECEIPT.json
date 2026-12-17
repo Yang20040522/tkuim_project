@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "release": "https://github.com/Yang20040522/tkuim_project/releases/tag/delivery-2026.12.17",
+  "tag": "delivery-2026.12.17",
+  "prerelease": true,
+  "sourceCommits": {
+    "mobile": "06b97ae25a611b3fdda365c5b1d4a2f899539835",
+    "tv": "2616170f7a8c8d2317cbc96cfc76afd8fc1b0ffe",
+    "backend": "5130d5cd4a7e99932865bd58fd430890fe51405a"
+  },
+  "assets": [
+    {
+      "name": "rehabassist-mobile.apk",
+      "bytes": 490167419,
+      "sha256": "4a5290399b5c3f9a7481d4591fa64c7d6fa0aa2d8d9fbeeefa07f54ac4eb9eaf",
+      "publicDownload": "PASS"
+    },
+    {
+      "name": "rehabassist-tv.apk",
+      "bytes": 497914327,
+      "sha256": "9086992abc97f8c313e0e7e8d2ca8e0f38d54fe023d8d577124a9a67245fde66",
+      "publicDownload": "PASS"
+    },
+    {
+      "name": "rehabassist-backend.jar",
+      "bytes": 56699777,
+      "sha256": "e3d6e7d1f84897c5ceecac75bd4b9cf0c5e338b12e0929e726d79b48d2062051",
+      "publicDownload": "PASS"
+    },
+    {
+      "name": "rehabassist-backend-source.zip",
+      "bytes": 484920,
+      "sha256": "12d5be2fe8c0db83c2a31c0c8738965c2c397d1c0c2456eb2554e347fa76729d",
+      "publicDownload": "PASS"
+    },
+    {
+      "name": "rehabassist-tv-source.zip",
+      "bytes": 160949399,
+      "sha256": "256510a16b991042f0779d0ce9a4d868e817a5caa5684807c4eb06cf808398c5",
+      "publicDownload": "PASS"
+    },
+    {
+      "name": "rehabassist-database-and-synthetic-data.zip",
+      "bytes": 43135,
+      "sha256": "e79758bd59aeb392b95eacc00660b9c9a6346e1cb038121c899fbc29a6f6ebae",
+      "publicDownload": "PASS"
+    },
+    {
+      "name": "release-manifest.json",
+      "bytes": 1550,
+      "sha256": "e2d8d139a9141c219db667384148b35baf1c9a1f1a8e5c943a99eee36bf00384",
+      "publicDownload": "PASS"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 658,
+      "sha256": "7dd92a97c7a9736f1aa3ac9910488b6d855ab709f5eb475b0cdba7d704f14ea1",
+      "publicDownload": "PASS"
+    }
+  ],
+  "scope": "Anonymous 4-byte range download + GitHub SHA256/size; not a second complete multi-GB download"
+}

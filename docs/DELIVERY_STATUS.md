@@ -8,7 +8,8 @@
 - TV 基準：codex/android-tv-client 91176fea9dd2899fb686512b517dd6ac507ecef3。
 - 後端來源：main 5130d5cd4a7e99932865bd58fd430890fe51405a。
 - 最終來源 Commit 與附件雜湊請以 Release 的 release-manifest.json／SHA256SUMS.txt 為準。
-- Release：預定 [delivery-2026.12.17](https://github.com/Yang20040522/tkuim_project/releases/tag/delivery-2026.12.17)，是否已發佈以該頁實際附件及公開狀態為準。
+- Release：已公開 [delivery-2026.12.17](https://github.com/Yang20040522/tkuim_project/releases/tag/delivery-2026.12.17)，為交付候選版；不可把此狀態誤認為全部實機／正式 DB 均已驗收。
+- Release 程式／來源鎖定 master 06b97ae、TV 2616170、backend 5130d5c；後續主分支僅補發佈驗證紀錄，不改既有標籤或附件。
 
 ## 已執行的驗證
 
@@ -31,6 +32,10 @@
 | 手機／TV Release 與 APK 簽章 | 兩者 PASS；手機補上既有 splash 插件的 Release 連結後成功，未改 R8／模型／套件版本 |
 | 模型／ABI 封裝 | ONNX 三 ABI 與 model assets 已核對；MediaPipe JNI 僅 ARM，手機 hand 不以 x86_64 驗收 |
 | 本輪 Android／Pi 實機端到端 | NOT RUN；flutter devices 無 Android 手機／TV 連線，歷史截圖不作為本次新驗收 |
+| GitHub Release | 8/8 附件已公開，匿名下載路徑／大小／GitHub SHA-256 均 PASS；見 DELIVERY_PUBLICATION_RECEIPT.json |
+| 清理 | 本輪 4 份重複中間 APK、2 份校驗檔與 Python 測試 venv 移至回收筒，共 2.39 GiB；非永久刪除 |
+
+最終安裝包集中於本機 release/rehabassist-mobile.apk、release/rehabassist-tv.apk，並有公開 Release 下載。build/ 下與最終附件 hash 相同的重複 APK 已清理，可依 INSTALL 重建；既有 Debug、16 張 ML 截圖、模型與共用 SDK 未刪除。最終附件清理後重新核對 SHA-256 仍一致。
 
 ## 七項既有 Flutter 測試問題
 
@@ -89,6 +94,7 @@ V006 仍需在隔離 MySQL 8.4 執行並驗證 v3／v4／低權限／重試／�
 - tools/prepare_delivery.py：原版副本與 hash，不存取 DB。
 - tools/package_delivery.py：白名單打包，不打包本機憑證／研究輸出。
 - tools/publish_delivery_release.py：既有 GCM 授權，Token 僅在記憶體，先 draft 再上傳驗證後公開。
+- python tools/verify_delivery_release.py：匿名驗證公開附件的 GitHub digest、大小及 4-byte Range 下載；不是重新完整下載所有大型檔案。
 
 ## 人工驗收／仍需擁有者處理
 

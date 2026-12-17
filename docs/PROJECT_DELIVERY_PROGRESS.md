@@ -23,13 +23,15 @@
 - GitHub GCM/API 權限已核對，可 push；Token 未寫入檔案或日誌。
 - 階段 Commit：master 9ba26ac；TV 2616170。最終版本以 Release manifest 為準。
 
-## 收尾順序
+## 發佈與清理已完成
 
-1. 將最後建置修復／驗證紀錄中文提交。
-2. tools/package_delivery.py 打包 APK、JAR、兩份來源 ZIP、資料庫／合成資料 ZIP、manifest／SHA256SUMS；逐檔核對。
-3. 正常 fast-forward push master／TV；tools/publish_delivery_release.py 先 Draft 上傳，再公開候選版並核對資產。
-4. 實測公開下載路徑／大小／GitHub digest；不要公開實際患者資料。
-5. 清理僅本輪產生、已不需使用的測試 venv 及與最終附件 hash 相同的中間 APK，移回收筒以便復原；保留 release/ 最終附件及既有 Debug／ML 截圖／共用 SDK。
+- 中文提交與正常 push 完成；Release 來源固定 master 06b97ae、TV 2616170、backend 5130d5c。
+- 公開候選版：https://github.com/Yang20040522/tkuim_project/releases/tag/delivery-2026.12.17 。
+- 8 個附件：手機／TV APK、後端 JAR、後端／TV source ZIP、資料庫／合成資料 ZIP、manifest、SHA256SUMS。
+- tools/verify_delivery_release.py 匿名下載路徑／4-byte Range／大小／GitHub SHA-256 全部 PASS；收據為 docs/DELIVERY_PUBLICATION_RECEIPT.json。
+- 最終安裝包在 release/；4 份 hash 相同的中間 APK、2 份校驗檔、僅本輪的 .dart_tool/delivery-python 已移回收筒，合計 2.39 GiB，可還原。
+- 所有最終附件 SHA-256 再驗證一致；16 張 ML 截圖、原 Debug、模型與共用 SDK 保留。
+- 不要重跑公開同名 Release 的發布；既有 tag/附件不覆寫。後續文件收據 Commit 不改交付程式版本。
 
 ## 不要重做／需人工事項
 
