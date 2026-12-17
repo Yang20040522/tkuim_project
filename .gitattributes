@@ -1,0 +1,4 @@
+# Preserve delivery source-copy bytes so SHA-256 manifests survive checkout.
+delivery/database/mysql/*.sql -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+delivery/datasets/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+delivery/datasets/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

@@ -1,0 +1,72 @@
+{
+  "backendCommit": "5130d5cd4a7e99932865bd58fd430890fe51405a",
+  "datasetOrigin": "SYNTHETIC_TEST_FIXTURES_ONLY",
+  "files": [
+    {
+      "file": "delivery/database/mysql/V001__main_schema.sql",
+      "sha256": "bb915349cceeaf20ac13d7626755f8811c658334aea35a24f637adc9b78225c4",
+      "source": "docs/database-rebuild/mysql/V001__main_schema.sql",
+      "sourceRepository": "backend"
+    },
+    {
+      "file": "delivery/database/mysql/V002__research_schema.sql",
+      "sha256": "61dd71f2dd2ab6e368c3cd19fe3151de41fbf570ce314cd4d119d7b90b6725db",
+      "source": "docs/database-rebuild/mysql/V002__research_schema.sql",
+      "sourceRepository": "backend"
+    },
+    {
+      "file": "delivery/database/mysql/V003__custom_pose_rules.sql",
+      "sha256": "3a957c16782261f2ce0e4baf7bf0a7fbf2c9f8376a489fac0b5991cfa47423e9",
+      "source": "docs/database-rebuild/mysql/V003__custom_pose_rules.sql",
+      "sourceRepository": "backend"
+    },
+    {
+      "file": "delivery/database/mysql/V004__body_attempt_research.sql",
+      "sha256": "51cbace47f56a5e64485f60761c3c8193e2b007709199b9bc435a9effade3881",
+      "source": "docs/database-rebuild/mysql/V004__body_attempt_research.sql",
+      "sourceRepository": "backend"
+    },
+    {
+      "file": "delivery/database/mysql/V005__body_review_resample.sql",
+      "sha256": "cd149642aa5f2bd27d26b6c79ad25d25cb8fb5a4e146735d3e194a0eadbd0b41",
+      "source": "docs/database-rebuild/mysql/V005__body_review_resample.sql",
+      "sourceRepository": "backend"
+    },
+    {
+      "file": "delivery/database/mysql/seed_default_exercises.sql",
+      "sha256": "b46027a09bec68f628679c724f8118bd5ca15b0c0cd305a920433ff6fffae5cd",
+      "source": "docs/database-rebuild/mysql/seed_default_exercises.sql",
+      "sourceRepository": "backend"
+    },
+    {
+      "file": "delivery/database/mysql/validate_schema.sql",
+      "sha256": "e708ecc034c62ca58efe1ab8a97fabf4520be9d643297867687d09466ec159a8",
+      "source": "docs/database-rebuild/mysql/validate_schema.sql",
+      "sourceRepository": "backend"
+    },
+    {
+      "file": "delivery/datasets/body_attempt_v3_synthetic.json",
+      "sha256": "72f3324039e2c36528cc511ffe277bfc2e84692d11ac1ff4673166c42ad0f770",
+      "source": "test/fixtures/body_attempt_v3_synthetic.json",
+      "sourceRepository": "mobile"
+    },
+    {
+      "file": "delivery/datasets/body_v3_parity.json",
+      "sha256": "043aded7173776511e6ef729fa36703dbbf906a8b5ff8f00d47437238d0e4485",
+      "source": "test/fixtures/body_v3_parity.json",
+      "sourceRepository": "mobile"
+    },
+    {
+      "file": "delivery/datasets/g5_hand_motion.json",
+      "sha256": "9e952e0039001e56093784287cb535b5d145e69aaaaef55a5b0b79da410a03c9",
+      "source": "ml/tests/fixtures/g5_hand_motion.json",
+      "sourceRepository": "mobile"
+    },
+    {
+      "file": "delivery/datasets/labels_template.csv",
+      "sha256": "3d447212d31930fd816b2ca7eab6ed07c454b245885215e596ebb9999e50a9c8",
+      "source": "ml/labels_template.csv",
+      "sourceRepository": "mobile"
+    }
+  ]
+}

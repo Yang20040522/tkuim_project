@@ -5,7 +5,7 @@ void main() {
   test('API override is compile-time only and default remains production', () {
     const expected = String.fromEnvironment(
       'API_BASE_URL',
-      defaultValue: 'https://trianing-system-1.onrender.com',
+      defaultValue: 'https://rehabassist-backend.onrender.com',
     );
     expect(ApiConfig.baseUrl, expected);
     expect(Uri.parse(ApiConfig.baseUrl).hasScheme, isTrue);

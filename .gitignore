@@ -49,3 +49,11 @@ oracleJdk-26/
 /ml/output/
 /ml/artifacts/
 /ml/datasets/
+/release/
+/.venv/
+/.local/
+*.jks
+*.keystore
+key.properties
+/android/build/
+/android/.kotlin/
